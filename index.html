@@ -303,6 +303,174 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.42);}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
 .rv.vis{opacity:1;transform:translateY(0);}
 .rv-1{transition-delay:.1s;}.rv-2{transition-delay:.22s;}.rv-3{transition-delay:.34s;}
+
+/* ══════════════════════════════════════
+   MOBILE NAV HAMBURGER
+══════════════════════════════════════ */
+.ham{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;background:none;border:none;cursor:pointer;padding:4px;}
+.ham span{display:block;height:1.5px;border-radius:2px;transition:all .3s;}
+header.on-hero .ham span{background:white;}
+header.solid .ham span{background:var(--charcoal);}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+/* MOBILE DRAWER */
+.mob-drawer{position:fixed;top:0;left:0;right:0;bottom:0;z-index:190;pointer-events:none;}
+.mob-drawer.open{pointer-events:auto;}
+.mob-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .3s;}
+.mob-drawer.open .mob-backdrop{opacity:1;}
+.mob-menu{position:absolute;top:0;right:-100%;width:80%;max-width:320px;height:100%;background:white;display:flex;flex-direction:column;transition:right .35s cubic-bezier(.4,0,.2,1);padding-top:72px;overflow-y:auto;}
+.mob-drawer.open .mob-menu{right:0;}
+.mob-menu a{display:block;padding:16px 28px;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--charcoal);border-bottom:1px solid var(--border);cursor:pointer;transition:color .2s;}
+.mob-menu a:hover,.mob-menu a.active{color:var(--rose);}
+.mob-menu .mob-actions{padding:20px 28px;display:flex;gap:12px;margin-top:auto;border-top:1px solid var(--border);}
+.mob-search{padding:16px 28px;border-bottom:1px solid var(--border);}
+.mob-search input{width:100%;padding:10px 14px;border:1px solid var(--border);background:var(--cream);font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;}
+
+/* MOBILE BOTTOM NAV */
+.bot-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;background:white;border-top:1px solid var(--border);padding:8px 0 max(8px,env(safe-area-inset-bottom));}
+.bot-nav-inner{display:flex;justify-content:space-around;align-items:center;}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:4px 8px;color:var(--mid);font-size:9px;letter-spacing:.5px;font-family:'Noto Sans KR',sans-serif;transition:color .2s;position:relative;}
+.bnav-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;}
+.bnav-btn.active,.bnav-btn:hover{color:var(--rose);}
+.bnav-badge{position:absolute;top:2px;right:6px;background:var(--rose);color:white;font-size:8px;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;}
+
+/* ══════════════════════════════════════
+   TABLET  (≤ 1024px)
+══════════════════════════════════════ */
+@media(max-width:1024px){
+  .hdr{padding:0 20px;}
+  nav{gap:16px;}
+  nav a{font-size:10px;letter-spacing:1.5px;}
+  .sbox input{width:100px;}
+  .prod-grid{grid-template-columns:repeat(3,1fr);gap:18px;}
+  .feat-inner{grid-template-columns:repeat(2,2fr);gap:0;row-gap:24px;}
+  .feat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:24px;}
+  .feat-item:nth-child(odd){border-right:1px solid rgba(255,255,255,.1);}
+  .feat-item:nth-last-child(-n+2){border-bottom:none;}
+  .ban-inner{gap:18px;}
+  .bc{padding:36px;}
+  .foot-main{grid-template-columns:1fr 1fr;gap:32px;}
+  .ab-grid{gap:36px;}
+  .sample-grid{grid-template-columns:repeat(2,1fr);}
+  .av-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ══════════════════════════════════════
+   MOBILE  (≤ 768px)
+══════════════════════════════════════ */
+@media(max-width:768px){
+  /* HEADER — hide desktop nav/search, show hamburger */
+  nav{display:none;}
+  .sw{display:none;}
+  .ham{display:flex;}
+  #loginBtn{display:none !important;}
+  .hdr{height:60px;padding:0 16px;}
+  .logo{font-size:18px;letter-spacing:5px;}
+  header.on-hero .logo{opacity:1;}/* always show logo on mobile */
+
+  /* BOTTOM NAV */
+  .bot-nav{display:block;}
+  body{padding-bottom:64px;}
+
+  /* HERO */
+  .hero{height:100svh;min-height:520px;}
+  .hbn{font-size:clamp(32px,10vw,56px);letter-spacing:10px;}
+  .hbl{width:48px;margin:14px 0;}
+  .hbs{font-size:9px;letter-spacing:4px;}
+  .scroll-hint{bottom:90px;}
+  .s-prev,.s-next{width:36px;height:36px;}
+  .s-prev{left:10px;}.s-next{right:10px;}
+  .s-cnt{right:16px;bottom:24px;}
+  .s-dots{bottom:24px;}
+
+  /* INTRO */
+  .intro-strip{padding:52px 20px;}
+  .intro-strip h2{font-size:clamp(24px,6vw,36px);}
+
+  /* SECTION */
+  .sec{padding:52px 16px;}
+  .sec-title{font-size:28px;}
+
+  /* CATS STRIP */
+  .cats-strip{top:60px;}
+  .cat-item{min-width:72px;padding:13px 10px;font-size:11px;}
+  .cat-icon{font-size:15px;margin-bottom:3px;}
+
+  /* PRODUCTS — 2 columns on mobile */
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .pph{font-size:26px;}
+  .pname{font-size:12px;}
+  .pprice{font-size:13px;}
+  /* always show action buttons on mobile (no hover) */
+  .pact{opacity:1;}
+  .pa{padding:8px 4px;font-size:10px;letter-spacing:.5px;}
+
+  /* FEATURE */
+  .feat-inner{grid-template-columns:1fr 1fr;padding:36px 16px;gap:0;row-gap:20px;}
+  .feat-item{border-right:none;border-bottom:none;padding:0 12px;}
+  .feat-item:nth-child(odd){border-right:1px solid rgba(255,255,255,.1);}
+
+  /* BANNER */
+  .ban-inner{grid-template-columns:1fr;padding:40px 16px;gap:16px;}
+  .bc{padding:32px 24px;}
+  .bc-h{font-size:26px;}
+  .bc-deco{font-size:64px;}
+
+  /* REVIEWS */
+  .rev-grid{grid-template-columns:1fr;gap:14px;}
+
+  /* PAGE HERO */
+  .page-hero{height:200px;margin-top:60px;}
+  .phi h1{font-size:32px;}
+
+  /* CAT PAGE HERO */
+  .cph{height:240px;margin-top:60px;}
+  .cph-ov h1{font-size:36px;letter-spacing:2px;}
+
+  /* ABOUT */
+  .ab-grid{grid-template-columns:1fr;gap:32px;}
+  .ab-img{height:260px;font-size:52px;}
+  .ab-txt h2{font-size:28px;}
+  .av-grid{grid-template-columns:1fr;gap:14px;}
+
+  /* SAMPLE */
+  .sample-grid{grid-template-columns:1fr;gap:14px;}
+  .sf{padding:28px 20px;margin-top:24px;}
+  .frow{grid-template-columns:1fr;gap:0;}
+
+  /* FOOTER */
+  .foot-main{grid-template-columns:1fr;gap:28px;padding:40px 20px 32px;}
+  .foot-col{display:flex;flex-direction:column;}
+
+  /* MODAL */
+  .modal{padding:36px 22px;border-radius:0;max-height:95vh;}
+  .ov{align-items:flex-end;}
+  .modal{border-radius:16px 16px 0 0;max-width:100%;}
+  .mp-modal{max-width:100%;}
+  .adm-modal{max-width:100%;}
+
+  /* CART */
+  .c-side{width:100%;left:0;}
+
+  /* ADMIN BAR */
+  .admin-bar{flex-wrap:wrap;gap:8px;padding:8px 16px;font-size:11px;}
+
+  /* TOAST */
+  .toast{right:16px;left:16px;bottom:80px;text-align:center;}
+}
+
+/* ══════════════════════════════════════
+   SMALL MOBILE  (≤ 390px)
+══════════════════════════════════════ */
+@media(max-width:390px){
+  .hbn{letter-spacing:6px;}
+  .prod-grid{gap:8px;}
+  .bc{padding:24px 18px;}
+  .bc-h{font-size:22px;}
+  .sec{padding:40px 14px;}
+}
 </style>
 </head>
 <body>
@@ -347,9 +515,63 @@ footer{background:var(--charcoal);color:rgba(255,255,255,.42);}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         <span class="badge" id="cBadge">0</span>
       </button>
+      <!-- 햄버거 (모바일) -->
+      <button class="ham" id="hamBtn" onclick="toggleDrawer()" aria-label="메뉴">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>
+
+<!-- 모바일 드로어 -->
+<div class="mob-drawer" id="mobDrawer">
+  <div class="mob-backdrop" onclick="closeDrawer()"></div>
+  <div class="mob-menu">
+    <div class="mob-search">
+      <input type="text" placeholder="청첩장 검색..." oninput="doSearch(this.value);document.getElementById('sIn').value=this.value" onblur="setTimeout(closeSearch,200)">
+    </div>
+    <a onclick="goPage('home');closeDrawer()">홈</a>
+    <a onclick="goPage('modern');closeDrawer()"  data-mp="modern">모던</a>
+    <a onclick="goPage('classic');closeDrawer()" data-mp="classic">클래식</a>
+    <a onclick="goPage('romantic');closeDrawer()"data-mp="romantic">로맨틱</a>
+    <a onclick="goPage('nature');closeDrawer()"  data-mp="nature">내추럴</a>
+    <a onclick="goPage('premium');closeDrawer()" data-mp="premium">프리미엄</a>
+    <a onclick="goPage('sample');closeDrawer()"  data-mp="sample">샘플 신청</a>
+    <a onclick="goPage('about');closeDrawer()"   data-mp="about">브랜드 소개</a>
+    <a onclick="goPage('notice');closeDrawer()"  data-mp="notice">고객센터</a>
+    <div class="mob-actions">
+      <button class="fsub" style="flex:1" id="mobLoginBtn" onclick="closeDrawer();openOv('authModal')">로그인</button>
+      <button class="fsub" style="flex:1;display:none;background:var(--mid)" id="mobMpBtn" onclick="closeDrawer();openMP()">내 정보</button>
+    </div>
+  </div>
+</div>
+
+<!-- 모바일 하단 네비게이션 -->
+<nav class="bot-nav">
+  <div class="bot-nav-inner">
+    <button class="bnav-btn" onclick="goPage('home')" id="bn-home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      홈
+    </button>
+    <button class="bnav-btn" onclick="goPage('modern')" id="bn-cat">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      카테고리
+    </button>
+    <button class="bnav-btn" onclick="doMobSearch()">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      검색
+    </button>
+    <button class="bnav-btn" onclick="openCart()" id="bn-cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      장바구니
+      <span class="bnav-badge" id="mobCartBadge" style="display:none">0</span>
+    </button>
+    <button class="bnav-btn" id="bn-my" onclick="currentUser?openMP():openOv('authModal')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      MY
+    </button>
+  </div>
+</nav>
 
 <!-- ═══ PAGES ═══ -->
 
@@ -631,8 +853,12 @@ function goPage(p){
   const hdr=document.getElementById('hdr');
   if(p==='home'){hdr.className='on-hero';}
   else{hdr.className='solid';}
-  // nav highlight
+  // nav highlight (desktop)
   document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active',a.dataset.p===p));
+  // nav highlight (drawer)
+  document.querySelectorAll('.mob-menu a[data-mp]').forEach(a=>a.classList.toggle('active',a.dataset.mp===p));
+  // bottom nav
+  updBotNav(p);
   // re-observe reveals
   setTimeout(observeReveal,120);
 }
@@ -726,7 +952,12 @@ function addCart(id){
   const ex=cart.find(c=>c.id===id);if(ex)ex.qty++;else cart.push({...p,qty:1});
   updBadge();showToast(`"${p.name}" 장바구니에 추가되었습니다.`);
 }
-function updBadge(){document.getElementById('cBadge').textContent=cart.reduce((s,c)=>s+c.qty,0);}
+function updBadge(){
+  const total=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cBadge').textContent=total;
+  const mb=document.getElementById('mobCartBadge');
+  if(mb){mb.textContent=total;mb.style.display=total>0?'flex':'none';}
+}
 function openCart(){renderCart();document.getElementById('cartOv').classList.add('open');}
 function closeCart(){document.getElementById('cartOv').classList.remove('open');}
 function renderCart(){
@@ -773,6 +1004,11 @@ function doSignup(){
 function updLoginUI(){
   document.getElementById('loginBtn').style.display=currentUser?'none':'';
   document.getElementById('mpBtn').style.display=currentUser?'':'none';
+  // mobile drawer
+  const ml=document.getElementById('mobLoginBtn');
+  const mm=document.getElementById('mobMpBtn');
+  if(ml)ml.style.display=currentUser?'none':'';
+  if(mm)mm.style.display=currentUser?'':'none';
   if(currentUser&&currentUser.isAdmin){document.getElementById('adminBar').style.display='flex';document.getElementById('adminName').textContent=currentUser.name+' (관리자)';}
   else document.getElementById('adminBar').style.display='none';
 }
@@ -834,6 +1070,37 @@ function swNotice(tab,btn){
 }
 function togFaq(i){document.getElementById('fq'+i).classList.toggle('open');}
 
+// ═══ MOBILE DRAWER ═══
+function toggleDrawer(){
+  const d=document.getElementById('mobDrawer');
+  const h=document.getElementById('hamBtn');
+  d.classList.toggle('open');
+  h.classList.toggle('open');
+  document.body.style.overflow=d.classList.contains('open')?'hidden':'';
+}
+function closeDrawer(){
+  document.getElementById('mobDrawer').classList.remove('open');
+  document.getElementById('hamBtn').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ═══ MOBILE SEARCH ═══
+function doMobSearch(){
+  const q=prompt('검색어를 입력하세요');
+  if(q){doSearch(q);document.getElementById('sIn').value=q;}
+}
+
+// ═══ BOTTOM NAV ACTIVE ═══
+function updBotNav(p){
+  ['bn-home','bn-cat','bn-cart','bn-my'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.classList.remove('active');
+  });
+  if(p==='home')document.getElementById('bn-home')?.classList.add('active');
+  else if(['modern','classic','romantic','nature','premium'].includes(p))document.getElementById('bn-cat')?.classList.add('active');
+  else if(p==='notice'||p==='about'||p==='sample')document.getElementById('bn-my')?.classList.add('active');
+}
+
 // ═══ MODAL ═══
 function openOv(id){document.getElementById(id).classList.add('open');}
 function closeOv(id){document.getElementById(id).classList.remove('open');}
@@ -846,6 +1113,8 @@ function showToast(msg){const t=document.getElementById('toast');t.textContent=m
 renderHome();
 initSlider();
 observeReveal();
+updBotNav('home');
+document.getElementById('bn-home').classList.add('active');
 </script>
 </body>
 </html>
